@@ -59,8 +59,7 @@ export default function Portfolio() {
         <div className="panel">
           <p className="tag">About me</p>
           <h2>Hi, I’m Noa.</h2>
-          <p>I go by binary. I’m learning C through small systems programming projects. I recently started a contained Trojan horse lab project to understand malware behavior and how to defend my own systems against it.</p>
-          <p>I’m also learning networking and reverse engineering by poking around the devices I own. What does my coffee machine talk to on the network? What about my smart home devices, my TV, or the Fire TV Stick plugged into it?</p>
+          <p>I go by binary. I learn by building things and taking them apart. So far that’s led to a Python IDE, a terminal file manager and a home server running on a 2010 Sony Vaio.</p>
         </div>
       </section>
       <section className="stop" id="projects" data-stop>
