@@ -33,6 +33,12 @@ const projects = [
     stack: "Debian · WireGuard · Ollama",
     summary: "A look inside my home network and the services I run on a 2010 Sony Vaio.",
   },
+  {
+    repo: "CyberSecurity",
+    title: "Cybersecurity Lab",
+    stack: "C · Networking · Reverse Engineering",
+    summary: "Learning defensive security by studying systems programming, malware behavior, and the devices on my own network.",
+  },
 ];
 
 function Contact() {
