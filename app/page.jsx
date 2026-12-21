@@ -33,11 +33,6 @@ const projects = [
     stack: "Debian · WireGuard · Ollama",
     summary: "A look inside my home network and the services I run on a 2010 Sony Vaio.",
   },
-  {
-    title: "Cybersecurity Lab",
-    stack: "C · Networking · Reverse Engineering",
-    summary: "Learning defensive security by studying systems programming, malware behavior, and the devices on my own network.",
-  },
 ];
 
 function Contact() {
@@ -72,17 +67,22 @@ export default function Portfolio() {
         <div className="panel projects">
           <h2>Selected projects</h2>
           {projects.map(({ repo, title, stack, summary }) => (
-            repo ? <a className="project" href={github + "/" + repo} key={repo}>
+            <a className="project" href={github + "/" + repo} key={repo}>
               <h3>{title}<span>↗</span></h3>
               <small>{stack}</small>
               <p>{summary}</p>
-            </a> : <article className="project" key={title}>
-              <h3>{title}</h3>
-              <small>{stack}</small>
-              <p>{summary}</p>
-            </article>
+            </a>
           ))}
           <a className="more" href={github + "?tab=repositories"}>All repositories ↗</a>
+        </div>
+      </section>
+      <section className="stop" id="security" data-stop>
+        <div className="panel">
+          <p className="tag">Cybersecurity</p>
+          <h2>Understand systems. Defend them.</h2>
+          <p>I’m learning C through systems programming and studying malware behavior in a contained lab to understand how to defend my own systems.</p>
+          <p>I’m also exploring networking and reverse engineering on devices I own, from smart home hardware and my coffee machine to my TV and Fire TV Stick.</p>
+          <p className="hint">C · Networking · Reverse engineering · Defensive security</p>
         </div>
       </section>
       <section className="stop right" id="homelab" data-stop>

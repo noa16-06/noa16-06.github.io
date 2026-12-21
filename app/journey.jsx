@@ -5,7 +5,7 @@ import Gallery from "./gallery";
 import { places } from "./landscape.mjs";
 import { startJourney } from "./viewer";
 
-const sections = ["Home", "About", "Projects", "Homelab", "Playground", "Contact"];
+const sections = ["Home", "About", "Projects", "Security", "Homelab", "Playground", "Contact"];
 
 function Name() {
   return (
