@@ -34,7 +34,6 @@ const projects = [
     summary: "A look inside my home network and the services I run on a 2010 Sony Vaio.",
   },
   {
-    repo: "CyberSecurity",
     title: "Cybersecurity Lab",
     stack: "C · Networking · Reverse Engineering",
     summary: "Learning defensive security by studying systems programming, malware behavior, and the devices on my own network.",
@@ -73,11 +72,15 @@ export default function Portfolio() {
         <div className="panel projects">
           <h2>Selected projects</h2>
           {projects.map(({ repo, title, stack, summary }) => (
-            <a className="project" href={github + "/" + repo} key={repo}>
+            repo ? <a className="project" href={github + "/" + repo} key={repo}>
               <h3>{title}<span>↗</span></h3>
               <small>{stack}</small>
               <p>{summary}</p>
-            </a>
+            </a> : <article className="project" key={title}>
+              <h3>{title}</h3>
+              <small>{stack}</small>
+              <p>{summary}</p>
+            </article>
           ))}
           <a className="more" href={github + "?tab=repositories"}>All repositories ↗</a>
         </div>
