@@ -1,4 +1,3 @@
-import AsciiComputer from "./ascii-computer";
 import Journey from "./journey";
 
 const github = "https://github.com/noa16-06";
@@ -60,9 +59,8 @@ export default function Portfolio() {
         <div className="panel">
           <p className="tag">About me</p>
           <h2>Hi, I’m Noa.</h2>
-          <p>I go by binary. I’m learning C by writing small programs that help me understand what happens inside a running system. I recently started writing a Trojan horse to understand how malware behaves and how I can protect my own machines against it.</p>
+          <p>I go by binary. I’m learning C through small systems programming projects. I recently started a contained Trojan horse lab project to understand malware behavior and how to defend my own systems against it.</p>
           <p>I’m also learning networking and reverse engineering by poking around the devices I own. What does my coffee machine talk to on the network? What about my smart home devices, my TV, or the Fire TV Stick plugged into it?</p>
-          <AsciiComputer />
         </div>
       </section>
       <section className="stop" id="projects" data-stop>

@@ -71,7 +71,7 @@ export default function Journey({ children, contact, github }) {
         )}
         <canvas className={ready ? "ready" : ""} />
       </div>
-      <header onKeyDown={event => {
+      <header style={{ "--scene-ink": places[Math.round(place)].inks[3] }} onKeyDown={event => {
         if (menu && event.key === "Escape") {
           event.currentTarget.querySelector(".menu").focus();
           setMenu(false);
@@ -86,7 +86,7 @@ export default function Journey({ children, contact, github }) {
           </a>
           <button className="menu" aria-expanded={menu} aria-controls="links"
             onClick={() => setMenu(!menu)}>{menu ? "Close" : "Menu"}</button>
-          <div className={"links" + (menu ? " open" : "")} id="links">
+          <div className={"links" + (menu ? " open" : "")} id="links" inert={!menu}>
             {sections.slice(1).map((name, i) => (
               <a href={"#" + name.toLowerCase()} key={name}
                 onClick={() => setMenu(false)} aria-current={place === i + 1 ? "location" : undefined}>
