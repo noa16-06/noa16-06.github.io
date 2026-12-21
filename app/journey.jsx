@@ -110,9 +110,9 @@ export default function Journey({ children, contact, github }) {
       <main className="wrap" id="main">
         <section className="stop hero" data-stop>
           <div className="panel">
-            <p className="tag">Software developer</p>
+            <p className="tag">Jr Developer</p>
             <Name />
-            <p className="lead">I build developer tools in Rust and explore IT security in my Linux homelab.</p>
+            <p className="lead">I build tools in Rust and learn systems programming in C. I like breaking things to understand how they work.</p>
             <div className="actions">
               <a className="button" href="#projects">View projects ↓</a>
               <button className="hold" aria-pressed={boosting} aria-label="Hold to accelerate the electrons"

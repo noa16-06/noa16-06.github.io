@@ -60,7 +60,8 @@ export default function Portfolio() {
         <div className="panel">
           <p className="tag">About me</p>
           <h2>Hi, I’m Noa.</h2>
-          <p>I’m a junior developer who goes by binary. I use code to explore science and computer science. The helix here comes from two curves winding around one axis. In the next scene, a signal travels from the root of a binary tree to its leaves.</p>
+          <p>I go by binary. I’m learning C by writing small programs that help me understand what happens inside a running system. I recently started writing a Trojan horse to understand how malware behaves and how I can protect my own machines against it.</p>
+          <p>I’m also learning networking and reverse engineering by poking around the devices I own. What does my coffee machine talk to on the network? What about my smart home devices, my TV, or the Fire TV Stick plugged into it?</p>
           <AsciiComputer />
         </div>
       </section>
