@@ -32,14 +32,14 @@ export function cameraState() {
     const mix = smooth(fraction);
     const portrait = aspect < .85;
     const z = -90 * (index + mix);
-    const side = index % 2 ? -1 : 1;
+    const side = places[index].side + (places[end].side - places[index].side) * mix;
     const arc = Math.sin(fraction * Math.PI);
     camera.position.set(19 * arc * arc, 23 + 6 * arc + .4 * Math.sin(seconds*.4), z + 50);
     target.set(0, 18, z);
     uniforms.light.value.copy(target);
     camera.aspect = aspect;
     camera.fov = portrait ? 86 : Math.max(52, 72 - 14 * aspect);
-    camera.setViewOffset(aspect, 1, portrait ? 0 : -.204 * aspect * side * (1 - 2*mix),
+    camera.setViewOffset(aspect, 1, portrait ? 0 : -.204 * aspect * side,
       portrait ? .21 : .045 - .075 * Math.min(1, index + mix), aspect, 1);
     camera.lookAt(target);
     camera.updateProjectionMatrix();

@@ -1,10 +1,14 @@
+// One place per [data-stop] section, in page order. `side` puts the exhibit
+// opposite the text panel (1 = right, -1 = left); `stills` are the numbers of
+// the landscape and portrait fallback images.
 export const places = [
-  { title: "Atomic model", inks: ["#070e21", "#183c6a", "#31b9d1", "#ebffdf"] },
-  { title: "Double helix", inks: ["#180f26", "#592659", "#ed7998", "#fff1c8"] },
-  { title: "Binary tree", inks: ["#061811", "#125341", "#6fdc93", "#efffd9"] },
-  { title: "Server rack", inks: ["#1e100c", "#75321d", "#ff9348", "#fff1ce"] },
-  { title: "Geometry lab", inks: ["#100c2b", "#393587", "#a099ff", "#faf1ff"] },
-  { title: "Satellite link", inks: ["#081522", "#20496d", "#62c7ed", "#fff0cd"] },
+  { title: "Atomic model", side: 1, stills: [0, 6], inks: ["#070e21", "#183c6a", "#31b9d1", "#ebffdf"] },
+  { title: "Double helix", side: -1, stills: [1, 7], inks: ["#180f26", "#592659", "#ed7998", "#fff1c8"] },
+  { title: "Binary tree", side: 1, stills: [2, 8], inks: ["#061811", "#125341", "#6fdc93", "#efffd9"] },
+  { title: "Padlock", side: 1, stills: [14, 15], inks: ["#171305", "#594912", "#ecc949", "#fffbe0"] },
+  { title: "Server rack", side: -1, stills: [3, 9], inks: ["#1e100c", "#75321d", "#ff9348", "#fff1ce"] },
+  { title: "Geometry lab", side: 1, stills: [4, 10], inks: ["#100c2b", "#393587", "#a099ff", "#faf1ff"] },
+  { title: "Satellite link", side: -1, stills: [5, 11], inks: ["#081522", "#20496d", "#62c7ed", "#fff0cd"] },
 ];
 
 export const screenVertex = `
@@ -95,12 +99,14 @@ export const objectVertex = `
       tone += .58*pow(max(0.,cos(p.y*.21+seconds*2.4)),6.);
     } else if (kind == 7. || kind == 8.) {
       if (kind == 8.) tone *= .62+.38*sin(seconds*4.+p.x*3.+p.y);
-      p.xz = rotate2(-.46)*vec2(p.x,p.z+270.)-vec2(0.,270.);
+      p.xz = rotate2(-.46)*vec2(p.x,p.z+360.)-vec2(0.,360.);
     } else if (kind == 9.) {
       p.xy = rotate2(seconds*.1)*(p.xy-vec2(0.,18.))+vec2(0.,18.);
     } else if (kind == 10.) {
       p.xy = rotate2(.41+.12*sin(seconds*.6))*(p.xy-vec2(0.,18.))+vec2(0.,18.);
-      p.xz = rotate2(.33*sin(seconds*.4))*vec2(p.x,p.z+450.)-vec2(0.,450.);
+      p.xz = rotate2(.33*sin(seconds*.4))*vec2(p.x,p.z+540.)-vec2(0.,540.);
+    } else if (kind == 11.) {
+      p.xz = rotate2(.42+.3*sin(seconds*.5))*vec2(p.x,p.z+270.)-vec2(0.,270.);
     }
     vec4 view = modelViewMatrix * vec4(p,1.);
     distanceToEye = -view.z;

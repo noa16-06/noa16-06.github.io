@@ -159,7 +159,8 @@ h1 svg { display: block; width: min(94%, 365px); margin: 26px 0 24px; }
 .location i:nth-of-type(2) { background: var(--ink1); }
 .location i:nth-of-type(3) { background: var(--ink2); }
 
-h2 { font-size: clamp(36px, 3.8vw, 55px); font-weight: 400; letter-spacing: -.04em; line-height: 1.06; margin-bottom: 20px; }
+h2 { font-size: clamp(36px, 3.8vw, 55px); font-weight: 400; letter-spacing: -.04em; line-height: 1.06; margin-bottom: 20px; text-wrap: balance; }
+.panel p + p:not([class]) { margin-top: 14px; }
 .projects { width: min(53%, 595px); }
 .project { display: block; padding-block: 15px; border-top: 1px dashed var(--ink1); }
 h3 { justify-content: space-between; font-size: 26px; font-weight: 400; line-height: 1.15; }
@@ -226,6 +227,10 @@ dd { font-size: 16px; }
   .art { width: min(85%, 36svh); }
   .hint { margin-top: 10px; }
   .github { padding-inline: 10px; }
+}
+/* The scene label would sit on top of the text here. */
+@media (max-width: 740px), (max-height: 560px) {
+  .location { display: none; }
 }
 @media (max-width: 390px) {
   .panel, .hero .panel { padding: 17px; }

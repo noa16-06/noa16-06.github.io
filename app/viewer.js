@@ -8,6 +8,7 @@ const colors = places.map(({ inks }) => inks.map(hex =>
 export function startJourney(root, art, onPlace, onReady) {
   const canvas = root.querySelector("canvas");
   const stops = Array.from(root.querySelectorAll("[data-stop]"));
+  const gallery = stops.findIndex(section => section.id === "playground");
   const progress = root.querySelector(".progress i");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let world;
@@ -63,7 +64,7 @@ export function startJourney(root, art, onPlace, onReady) {
     power += (Number(pressed) - power) * (1 - Math.exp(-dt * (pressed ? 7 : 3)));
     place += (target - place) * (1 - Math.exp(-dt * 6));
     if (Math.abs(place - target) < .0005) place = target;
-    if (!art.paused && !art.dragging && current === 4) art.spin += dt * .16;
+    if (!art.paused && !art.dragging && current === gallery) art.spin += dt * .16;
     draw();
     frame = requestAnimationFrame(tick);
   }
@@ -89,8 +90,10 @@ export function startJourney(root, art, onPlace, onReady) {
     while (i < marks.length - 2 && y >= marks[i + 1]) i++;
     const t = clamp((y - marks[i]) / Math.max(1, marks[i + 1] - marks[i]));
     // Hold each composition while its text is near the centre of the viewport.
-    target = i + clamp((t - .16) / .68);
-    progress.style.transform = "scaleX(" + target / (places.length - 1) + ")";
+    const stop = i + clamp((t - .16) / .68);
+    progress.style.transform = "scaleX(" + stop / (stops.length - 1) + ")";
+    // A section without its own place keeps showing the last one.
+    target = Math.min(stop, places.length - 1);
     if (!frame) sync();
   }
 

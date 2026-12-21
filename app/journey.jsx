@@ -65,8 +65,8 @@ export default function Journey({ children, contact, github }) {
       <div className="stage" aria-hidden="true">
         {!ready && (
           <picture>
-            <source media="(max-aspect-ratio: 17/20)" srcSet={"./lab-" + (brighten ? 13 : place + 6) + ".png"} />
-            <img src={"./lab-" + (brighten ? 12 : place) + ".png"} alt="" fetchPriority="high" />
+            <source media="(max-aspect-ratio: 17/20)" srcSet={"./lab-" + (brighten ? 13 : places[place].stills[1]) + ".png"} />
+            <img src={"./lab-" + (brighten ? 12 : places[place].stills[0]) + ".png"} alt="" fetchPriority="high" />
           </picture>
         )}
         <canvas className={ready ? "ready" : ""} />
@@ -86,7 +86,7 @@ export default function Journey({ children, contact, github }) {
           </a>
           <button className="menu" aria-expanded={menu} aria-controls="links"
             onClick={() => setMenu(!menu)}>{menu ? "Close" : "Menu"}</button>
-          <div className={"links" + (menu ? " open" : "")} id="links" inert={!menu}>
+          <div className={"links" + (menu ? " open" : "")} id="links">
             {sections.slice(1).map((name, i) => (
               <a href={"#" + name.toLowerCase()} key={name}
                 onClick={() => setMenu(false)} aria-current={place === i + 1 ? "location" : undefined}>
